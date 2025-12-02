@@ -1,0 +1,17 @@
+[
+  {
+    "email": "test@webdriver.io",
+    "password": "Testing123!",
+    "description": "valid login"
+  },
+  {
+    "email": "invalid-email",
+    "password": "Testing123!",
+    "description": "invalid email"
+  },
+  {
+    "email": "test@webdriver.io",
+    "password": "123",
+    "description": "short password"
+  }
+]

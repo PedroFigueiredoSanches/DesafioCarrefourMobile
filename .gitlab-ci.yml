@@ -1,0 +1,29 @@
+stages:
+  - test
+
+variables:
+  NODE_ENV: test
+  NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.npm"
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - .npm
+
+mobile-tests:
+  image: node:20
+  stage: test
+  before_script:
+    - npm ci
+  script:
+    - npm run test:bs:android
+    - npm run allure:generate
+  artifacts:
+    when: always
+    paths:
+      - allure-results
+      - allure-report
+    expire_in: 7 days
+  only:
+    - merge_requests
+    - main
